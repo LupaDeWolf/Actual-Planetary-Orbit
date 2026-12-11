@@ -5,6 +5,17 @@
 #include <cfloat>
 #include <string>
 
+struct Planet {
+	float radius;
+	float pivotSpeed;
+	float orbitSpeed;
+	Color color;
+	Matrix matrix;
+	Material material;
+	Mesh mesh;
+
+};
+
 int main()
 {
 	InitWindow(768, 768, "Math");
@@ -21,16 +32,7 @@ int main()
 	float smoothness = 20.0f;
 	float maxSpeed = std::numeric_limits<float>::max() - 5;
 
-	struct Planet {
-		float radius;
-		float pivotSpeed;
-		float orbitSpeed;
-		Color color;
-		Matrix matrix;
-		Material material;
-		Mesh mesh;
-
-	};
+	
 
 	Planet sun = {
 		5.0f,
@@ -137,82 +139,20 @@ int main()
 	DisableCursor();
 	while (!WindowShouldClose())
 	{
-		UpdateCamera(&camera, 0);
+		UpdateCamera(&camera, CAMERA_FREE);
 
-		/*if (IsKeyPressed(KEY_TWO))
-			++scene %= 10;
-		if (IsKeyPressed(KEY_ONE))
-		{
-			scene += 10;
-			--scene %= 10;
-		}*/
-
-
-
-		/*if (scene == 0)
-		{
-			color = RED;
-			matrix = MatrixTranslate(3.0f, 0.0f, 0.0f);
-		}
-		if (scene == 1)
-		{
-			color = GREEN;
-			matrix = MatrixTranslate(0.0f, 3.0f, 0.0f);
-		}
-		if (scene == 2)
-		{
-			color = BLUE;
-			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f);
-		}
-		if (scene == 3)
-		{
-			color = RED;
-			matrix = MatrixRotateX(100.0f * DEG2RAD * GetTime());
-		}
-		if (scene == 4)
-		{
-			color = GREEN;
-			matrix = MatrixRotateY(100.0f * DEG2RAD * GetTime());
-		}
-		if (scene == 5)
-		{
-			color = BLUE;
-			matrix = MatrixRotateZ(100.0f * DEG2RAD * GetTime());
-		}
-		if (scene == 6)
-		{
-			color = VIOLET;
-			matrix = MatrixRotateY(100.0f * DEG2RAD * GetTime()) * MatrixTranslate(0.0f, 0.0f, 3.0f);
-		}
-		if (scene == 7)
-		{
-			color = PURPLE;
-			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f) * MatrixRotateY(100.0f * DEG2RAD * GetTime());  WE WANT THIS ONE
-		}
-		if (scene == 8)
-		{
-			float s = (sinf(GetTime()) * 0.5f + 0.5f) * 5.0f;
-			color = BEIGE;
-			matrix = MatrixScale(s, s, s) * MatrixRotateY(100.0f * DEG2RAD * GetTime()) * MatrixTranslate(0.0f, 0.0f, 3.0f);
-		}
-		if (scene == 9)
-		{
-			float s = (sinf(GetTime()) * 0.5f + 0.5f) * 5.0f;
-			color = LIGHTGRAY;
-			matrix = MatrixTranslate(0.0f, 0.0f, 3.0f) * MatrixRotateY(100.0f * DEG2RAD * GetTime()) * MatrixScale(s, s, s);
-		}*/
 
 
 
 		sun.matrix = MatrixRotateY(sun.pivotSpeed * DEG2RAD * GetTime());
-		mercury.matrix = MatrixTranslate(10.0f, 0.0f, 0.0f) * MatrixRotateY(mercury.orbitSpeed * DEG2RAD * speed * GetTime());
-		venus.matrix = MatrixTranslate(20.0f, 0.0f, 0.0f) * MatrixRotateY(venus.orbitSpeed * DEG2RAD * speed * GetTime());
-		earth.matrix = MatrixTranslate(30.0f, 0.0f, 0.0f) * MatrixRotateY(earth.orbitSpeed * DEG2RAD * speed * GetTime());
-		mars.matrix = MatrixTranslate(40.0f, 0.0f, 0.0f) * MatrixRotateY(mars.orbitSpeed * DEG2RAD * speed * GetTime());
-		jupiter.matrix = MatrixTranslate(50.0f, 0.0f, 0.0f) * MatrixRotateY(jupiter.orbitSpeed * DEG2RAD * speed * GetTime());
-		saturn.matrix = MatrixTranslate(60.0f, 0.0f, 0.0f) * MatrixRotateY(saturn.orbitSpeed * DEG2RAD * speed * GetTime());
-		uranus.matrix = MatrixTranslate(70.0f, 0.0f, 0.0f) * MatrixRotateY(uranus.orbitSpeed * DEG2RAD * speed * GetTime());
-		neptune.matrix = MatrixTranslate(80.0f, 0.0f, 0.0f) * MatrixRotateY(neptune.orbitSpeed * DEG2RAD * speed * GetTime());
+		mercury.matrix = MatrixRotateZ(mercury.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(10.0f, 0.0f, 0.0f) * MatrixRotateY(mercury.orbitSpeed * DEG2RAD * speed * GetTime());
+		venus.matrix = MatrixRotateZ(venus.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(20.0f, 0.0f, 0.0f) * MatrixRotateY(venus.orbitSpeed * DEG2RAD * speed * GetTime());
+		earth.matrix = MatrixRotateZ(earth.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(30.0f, 0.0f, 0.0f) * MatrixRotateY(earth.orbitSpeed * DEG2RAD * speed * GetTime());
+		mars.matrix = MatrixRotateZ(mars.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(40.0f, 0.0f, 0.0f) * MatrixRotateY(mars.orbitSpeed * DEG2RAD * speed * GetTime());
+		jupiter.matrix = MatrixRotateZ(jupiter.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(50.0f, 0.0f, 0.0f) * MatrixRotateY(jupiter.orbitSpeed * DEG2RAD * speed * GetTime());
+		saturn.matrix = MatrixRotateZ(saturn.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(60.0f, 0.0f, 0.0f) * MatrixRotateY(saturn.orbitSpeed * DEG2RAD * speed * GetTime());
+		uranus.matrix = MatrixRotateZ(uranus.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(70.0f, 0.0f, 0.0f) * MatrixRotateY(uranus.orbitSpeed * DEG2RAD * speed * GetTime());
+		neptune.matrix = MatrixRotateZ(neptune.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(80.0f, 0.0f, 0.0f) * MatrixRotateY(neptune.orbitSpeed * DEG2RAD * speed * GetTime());
 
 		if (IsKeyPressed(KEY_PERIOD)) {
 			if (speed < maxSpeed) {
