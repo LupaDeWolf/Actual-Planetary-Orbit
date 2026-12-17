@@ -144,15 +144,15 @@ int main()
 
 
 
-		sun.matrix = MatrixRotateY(sun.pivotSpeed * DEG2RAD * GetTime());
-		mercury.matrix = MatrixRotateZ(mercury.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(10.0f, 0.0f, 0.0f) * MatrixRotateY(mercury.orbitSpeed * DEG2RAD * speed * GetTime());
-		venus.matrix = MatrixRotateZ(venus.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(20.0f, 0.0f, 0.0f) * MatrixRotateY(venus.orbitSpeed * DEG2RAD * speed * GetTime());
-		earth.matrix = MatrixRotateZ(earth.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(30.0f, 0.0f, 0.0f) * MatrixRotateY(earth.orbitSpeed * DEG2RAD * speed * GetTime());
-		mars.matrix = MatrixRotateZ(mars.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(40.0f, 0.0f, 0.0f) * MatrixRotateY(mars.orbitSpeed * DEG2RAD * speed * GetTime());
-		jupiter.matrix = MatrixRotateZ(jupiter.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(50.0f, 0.0f, 0.0f) * MatrixRotateY(jupiter.orbitSpeed * DEG2RAD * speed * GetTime());
-		saturn.matrix = MatrixRotateZ(saturn.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(60.0f, 0.0f, 0.0f) * MatrixRotateY(saturn.orbitSpeed * DEG2RAD * speed * GetTime());
-		uranus.matrix = MatrixRotateZ(uranus.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(70.0f, 0.0f, 0.0f) * MatrixRotateY(uranus.orbitSpeed * DEG2RAD * speed * GetTime());
-		neptune.matrix = MatrixRotateZ(neptune.pivotSpeed * DEG2RAD * speed * GetTime()) * MatrixTranslate(80.0f, 0.0f, 0.0f) * MatrixRotateY(neptune.orbitSpeed * DEG2RAD * speed * GetTime());
+		sun.matrix = MatrixRotateY(sun.pivotSpeed * GetTime());
+		mercury.matrix = MatrixRotateZ(mercury.pivotSpeed * speed * GetTime()) * MatrixTranslate(10.0f, 0.0f, 0.0f) * MatrixRotateY(mercury.orbitSpeed * speed * GetTime());
+		venus.matrix = MatrixRotateZ(venus.pivotSpeed * speed * GetTime()) * MatrixTranslate(20.0f, 0.0f, 0.0f) * MatrixRotateY(venus.orbitSpeed * speed * GetTime());
+		earth.matrix = MatrixRotateZ(earth.pivotSpeed * speed * GetTime()) * MatrixTranslate(30.0f, 0.0f, 0.0f) * MatrixRotateY(earth.orbitSpeed * speed * GetTime());
+		mars.matrix = MatrixRotateZ(mars.pivotSpeed * speed * GetTime()) * MatrixTranslate(40.0f, 0.0f, 0.0f) * MatrixRotateY(mars.orbitSpeed * speed * GetTime());
+		jupiter.matrix = MatrixRotateZ(jupiter.pivotSpeed * speed * GetTime()) * MatrixTranslate(50.0f, 0.0f, 0.0f) * MatrixRotateY(jupiter.orbitSpeed* speed * GetTime());
+		saturn.matrix = MatrixRotateZ(saturn.pivotSpeed * speed * GetTime()) * MatrixTranslate(60.0f, 0.0f, 0.0f) * MatrixRotateY(saturn.orbitSpeed *  speed * GetTime());
+		uranus.matrix = MatrixRotateZ(uranus.pivotSpeed * speed * GetTime()) * MatrixTranslate(70.0f, 0.0f, 0.0f) * MatrixRotateY(uranus.orbitSpeed *  speed * GetTime());
+		neptune.matrix = MatrixRotateZ(neptune.pivotSpeed * speed * GetTime()) * MatrixTranslate(80.0f, 0.0f, 0.0f) * MatrixRotateY(neptune.orbitSpeed * speed * GetTime());
 
 		if (IsKeyPressed(KEY_PERIOD)) {
 			if (speed < maxSpeed) {
